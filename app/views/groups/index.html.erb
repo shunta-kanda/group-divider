@@ -1,0 +1,61 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-body">
+        <h1 class="card-title text-center mb-4">グループ分けをしよう!</h1>
+        
+        <%= form_with url: groups_path, method: :post, local: true do |f| %>
+          <div class="mb-3">
+            <%= f.label :members, "メンバー名（1行に1人）", class: "form-label fw-bold" %>
+            <%= f.text_area :members, rows: 10, class: "form-control", 
+                placeholder: "太郎\n花子\n次郎\n美咲\n健太\n大輔" %>
+            <div class="form-text">1行に1人ずつ入力してください</div>
+            <!-- カウンター表示エリアを追加 -->
+            <div class="mt-2">
+              <span class="badge bg-success" id="member-count">0人</span>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <%= f.label :group_count, "グループ数", class: "form-label fw-bold" %>
+            <%= f.number_field :group_count, min: 2, max: 10, class: "form-control", value: 2 %>
+            <div class="form-text">2〜10の範囲で指定してください</div>
+          </div>
+          
+          <div class="d-grid">
+            <%= f.submit "グループ分けをする", class: "btn btn-success btn-lg" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // メンバー数をカウントする関数
+  function updateMemberCount() {
+    const membersTextarea = document.getElementById('members');
+    const countDisplay = document.getElementById('member-count');
+    
+    // テキストエリアの内容を取得
+    const text = membersTextarea.value;
+    
+    // 空行を除いた行数をカウント
+    const lines = text.split('\n').filter(line => line.trim() !== '');
+    const count = lines.length;
+    
+    // カウント表示を更新
+    countDisplay.textContent = `${count}人`;
+  }
+  
+  // ページ読み込み時に実行
+  document.addEventListener('DOMContentLoaded', function() {
+    const membersTextarea = document.getElementById('members');
+    
+    // 入力時にカウントを更新
+    membersTextarea.addEventListener('input', updateMemberCount);
+    
+    // 初期表示時にもカウント
+    updateMemberCount();
+  });
+</script>
