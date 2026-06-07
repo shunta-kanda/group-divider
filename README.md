@@ -1,24 +1,29 @@
-# README
+# グループ分けアプリ
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+### 公開URL
+https://your-app.onrender.com
 
-Things you may want to cover:
+## アプリを作った理由
+- イベントで、参加者を均等にグループ分けするものがあったら便利だと思ったため
+- Railsの基礎を復習しながら、実用的なアプリを作りたかった
 
-* Ruby version
+## できること（機能一覧）
+- 指定した人数でグループを自動生成
+- グループ分けの結果を一覧表示
 
-* System dependencies
+## 技術スタック
+- **バックエンド**: Ruby on Rails, Ruby
+- **インフラ**: Docker, Docker Compose, Render
+- **バージョン管理**: Git, GitHub
 
-* Configuration
+## 工夫した点
+- シンプルで使いやすいUIを意識した
 
-* Database creation
+## 今後の改善ポイント
+- メンバーにスキルレベルや属性を設定し、バランスを考慮したグループ分け機能の追加
+- グループ分けの結果をCSVやPDFでエクスポートできる機能
+- ユーザー認証機能を追加し、複数のイベントやグループを管理できるようにする
 
-* Database initialization
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+# ブラウザでアクセス
+http://localhost:3000
